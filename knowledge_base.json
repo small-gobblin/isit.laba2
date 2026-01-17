@@ -1,0 +1,135 @@
+{"rules": [
+    {
+      "id": 1,
+      "name": "Мороз",
+      "priority": 50,
+      "conditions": [{ "fact": "temp", "operator": "<", "value": 0 }],
+      "actions": [{ "fact": "status", "value": "frost" }]
+    },
+    {
+      "id": 2,
+      "name": "Прохладно",
+      "priority": 100,
+      "conditions": [
+        { "fact": "temp", "operator": ">=", "value": 0 },
+        { "fact": "temp", "operator": "<", "value": 15 }
+      ],
+      "actions": [{ "fact": "status", "value": "cool" }]
+    },
+    {
+      "id": 3,
+      "name": "Тепло",
+      "priority": 100,
+      "conditions": [{ "fact": "temp", "operator": ">=", "value": 15 }],
+      "actions": [{ "fact": "status", "value": "warm" }]
+    },
+    {
+      "id": 4,
+      "name": "Сильный ветер",
+      "priority": 90,
+      "conditions": [{ "fact": "wind_speed", "operator": ">", "value": 10 }],
+      "actions": [{ "fact": "wind", "value": "strong" }]
+    },
+    {
+      "id": 5,
+      "name": "Дождь",
+      "priority": 90,
+      "conditions": [{ "fact": "precip", "operator": "==", "value": "дождь" }],
+      "actions": [{ "fact": "need_umbrella", "value": true }]
+    },
+    {
+      "id": 6,
+      "name": "Выбор пуховика",
+      "priority": 80,
+      "conditions": [{ "fact": "status", "operator": "==", "value": "frost" }],
+      "actions": [{ "fact": "clothes", "value": "пуховик" }]
+    },
+    {
+      "id": 7,
+      "name": "Одежда для ветра (Прохладно + Ветер)",
+      "priority": 70,
+      "conditions": [
+        { "fact": "status", "operator": "==", "value": "cool" },
+        { "fact": "wind", "operator": "==", "value": "strong" }
+      ],
+      "actions": [{ "fact": "clothes", "value": "плотная куртка" }]
+    },
+    {
+      "id": 8,
+      "name": "Легкое пальто",
+      "priority": 80,
+      "conditions": [
+        { "fact": "status", "operator": "==", "value": "cool" },
+        { "fact": "wind", "operator": "!=", "value": "strong" }
+      ],
+      "actions": [{ "fact": "clothes", "value": "легкое пальто" }]
+    },
+    {
+      "id": 9,
+      "name": "Дождевик",
+      "priority": 85,
+      "conditions": [
+        { "fact": "status", "operator": "==", "value": "warm" },
+        { "fact": "need_umbrella", "operator": "==", "value": true }
+      ],
+      "actions": [{ "fact": "clothes", "value": "дождевик" }]
+    },
+    {
+      "id": 10,
+      "name": "Летняя одежда",
+      "priority": 80,
+      "conditions": [
+        { "fact": "status", "operator": "==", "value": "warm" },
+        { "fact": "need_umbrella", "operator": "!=", "value": true }
+      ],
+      "actions": [{ "fact": "clothes", "value": "футболка" }]
+    },
+    {
+      "id": 11,
+      "name": "Зимняя обувь",
+      "priority": 70,
+      "conditions": [{ "fact": "clothes", "operator": "==", "value": "пуховик" }],
+      "actions": [{ "fact": "shoes", "value": "зимние ботинки" }]
+    },
+    {
+      "id": 12,
+      "name": "Резиновые сапоги",
+      "priority": 75,
+      "conditions": [{ "fact": "need_umbrella", "operator": "==", "value": true }],
+      "actions": [{ "fact": "shoes", "value": "резиновые сапоги" }]
+    },
+    {
+      "id": 13,
+      "name": "Кроссовки",
+      "priority": 70,
+      "conditions": [
+        { "fact": "status", "operator": "==", "value": "warm" },
+        { "fact": "precip", "operator": "==", "value": "нет" }
+      ],
+      "actions": [{ "fact": "shoes", "value": "кроссовки" }]
+    },
+    {
+      "id": 14,
+      "name": "Зимний комплект (ФИНАЛ)",
+      "priority": 100,
+      "conditions": [
+        { "fact": "clothes", "operator": "==", "value": "пуховик" },
+        { "fact": "shoes", "operator": "==", "value": "зимние ботинки" }
+      ],
+      "actions": [
+        { "fact": "grade", "value": "Полный зимний комплект" },
+        { "fact": "final", "value": true }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Варежки",
+      "priority": 60,
+      "conditions": [
+        { "fact": "status", "operator": "==", "value": "frost" },
+        { "fact": "precip", "operator": "==", "value": "снег" }
+      ],
+      "actions": [{ "fact": "accessory", "value": "варежки" }]
+    }
+  ]
+}
